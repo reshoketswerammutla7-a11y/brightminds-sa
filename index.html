@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightMinds SA - by Chloe</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#f6f3ff;padding:16px 12px 90px;min-height:100vh}
+.header{background:linear-gradient(100deg,#7b2ff7 0%,#e93fd8 25%,#ff7a18 50%,#ffc400 70%,#00c9a7 100%);border-radius:28px;padding:28px 18px 22px;text-align:center;color:#fff;box-shadow:0 10px 30px rgba(123,47,247,.25)}
+.header h1{font-size:42px;line-height:.95;font-weight:900;letter-spacing:-1px;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+.header h2{font-size:28px;margin-top:6px}
+.header p{margin-top:12px;font-size:13px;font-weight:600;background:rgba(0,0,0,.18);display:inline-block;padding:6px 10px;border-radius:999px}
+.wa{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;font-weight:900;font-size:18px;padding:14px;border-radius:999px;margin-top:14px;box-shadow:0 6px 18px rgba(37,211,102,.35)}
+.card{background:#fff;border-radius:24px;padding:20px;margin-top:16px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card h2{font-size:28px;color:#2a1a6b;margin-bottom:16px}
+label{display:block;background:#f1f1f1;border-radius:16px;padding:10px 14px;margin-bottom:10px}
+label span{font-size:12px;color:#666;display:block}
+select,input{width:100%;border:0;background:transparent;font-size:16px;font-weight:700;outline:none;padding:4px 0}
+.btn{width:100%;border:0;border-radius:999px;padding:16px;font-size:22px;font-weight:900;color:#fff;background:linear-gradient(90deg,#7b2ff7,#ff2e88,#ff9a00);cursor:pointer;margin-top:4px}
+.booking{background:#d9f5ee;border-radius:16px;padding:14px;display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.booking b{font-size:16px}
+.booking small{color:#444}
+.pill{background:#ffe9a8;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.cancel{background:#ff2e88;color:#fff;border:0;border-radius:999px;padding:7px 11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.empty{border:2px dashed #ccc;border-radius:16px;padding:16px;color:#555;margin-top:12px;font-size:14px}
+.tutors{display:flex;gap:10px;overflow:auto;padding-bottom:4px;margin-top:4px}
+.tutor{min-width:150px;background:#fff3d6;border:2px solid #ffe08a;border-radius:18px;padding:12px;text-align:center}
+.tutor:nth-child(2){background:#e8e0ff;border-color:#d0bfff}
+.tutor:nth-child(3){background:#d9f5ee;border-color:#9be8d8}
+.tutor .emoji{font-size:32px}
+.tutor b{display:block;margin-top:4px}
+.tutor small{color:#555}
+.nav{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border-radius:999px;display:flex;justify-content:space-around;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-weight:700}
+.nav span{padding:6px 12px;border-radius:999px}
+.nav .active{background:#f3eaff;color:#7b2ff7}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>BrightMinds SA</h1>
+  <h2>— by Chloe ✨</h2>
+  <p>📍 Book a tutor in South Africa • Fun, Easy & Safe Learning</p>
+</div>
+
+<a class="wa" href="https://wa.me/27630593206?text=Hi%20Chloe!%20I%20want%20to%20book%20a%20lesson%20on%20BrightMinds%20SA" target="_blank">💬 Message Chloe on WhatsApp</a>
+
+<div class="card">
+  <h2>🌈 Meet Our Tutors</h2>
+  <div class="tutors">
+    <div class="tutor"><div class="emoji">🧑🏾‍🏫</div><b>Thabo</b><small>Maths & Physics<br>Grade 8-12 • R150/hr</small></div>
+    <div class="tutor"><div class="emoji">👩🏽‍🏫</div><b>Chloe</b><small>English & Reading<br>Grade 1-12 • R120/hr</small></div>
+    <div class="tutor"><div class="emoji">🔬</div><b>Liam</b><small>Science<br>Grade 7-11 • R130/hr</small></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>📅 Book a Lesson</h2>
+  <label><span>Subject</span>
+    <select id="subject">
+      <option>Maths</option><option>English</option><option>Science</option><option>Physics</option><option>Life Skills</option>
+    </select>
+  </label>
+  <label><span>Tutor</span>
+    <select id="tutor">
+      <option>Thabo - Maths & Physics</option><option>Chloe - English</option><option>Liam - Science</option>
+    </select>
+  </label>
+  <label><span>Date</span><input type="date" id="date"></label>
+  <label><span>Time</span>
+    <select id="time"><option>3:30pm</option><option>4:00pm</option><option>4:30pm</option><option>5:00pm</option><option>5:30pm</option></select>
+  </label>
+  <button class="btn" onclick="book()">✨ Book Lesson →</button>
+</div>
+
+<div class="card">
+  <h2>📋 My Bookings</h2>
+  <div id="list"></div>
+  <div class="empty" id="empty">No bookings yet — book your first lesson above!</div>
+</div>
+
+<div class="nav"><span class="active">⭐ Home</span><span>📅 Bookings</span><span>👤 Profile</span></div>
+
+<script>
+let bookings = JSON.parse(localStorage.getItem('bm_bookings')||'[]');
+function render(){
+  let list=document.getElementById('list');
+  list.innerHTML = bookings.map((b,i)=>`<div class="booking"><span style="font-size:22px">✅</span><div style="flex:1"><b>${b.subject} with ${b.tutor}</b><br><small>${b.date} • ${b.time} • Online</small></div><span class="pill">Confirmed</span><button class="cancel" onclick="cancelBooking(${i})">Cancel ❌</button></div>`).join('');
+  document.getElementById('empty').style.display = bookings.length ? 'none':'block';
+}
+function book(){
+  let s=document.getElementById('subject').value;
+  let t=document.getElementById('tutor').value.split(' - ')[0];
+  let d=document.getElementById('date').value || 'Fri, 27 Nov';
+  let tm=document.getElementById('time').value;
+  bookings.unshift({subject:s,tutor:t,date:d,time:tm});
+  localStorage.setItem('bm_bookings',JSON.stringify(bookings));
+  render();
+  alert('Yay! '+s+' with '+t+' booked for '+d+' at '+tm+' 🎉');
+}
+function cancelBooking(i){
+  if(confirm('Cancel this lesson?')){
+    bookings.splice(i,1);
+    localStorage.setItem('bm_bookings',JSON.stringify(bookings));
+    render();
+  }
+}
+render();
+</script>
+</body>
+</html>
