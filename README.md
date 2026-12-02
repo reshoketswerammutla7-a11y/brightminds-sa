@@ -3,7 +3,7 @@
 A learning platform for South African students. Browse study resources, track progress, and stay motivated.
 
 ## Live Demo
-Coming soon - will add Netlify link here
+brightminds-sa.netlify.app
 
 ## What it does
 - Browse learning resources by subject
